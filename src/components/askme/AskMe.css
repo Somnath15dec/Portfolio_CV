@@ -1,0 +1,269 @@
+/* ─── AskMe Chat Panel (inline in hero__fourier) ─────────────────────── */
+
+/* ── Chat Panel fills its parent container ────────────────────────────── */
+.askme__panel {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  overflow: hidden;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────── */
+.askme__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, var(--ink) 0%, #1a1a2e 100%);
+  color: var(--paper);
+  flex-shrink: 0;
+}
+
+.askme__header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.askme__avatar {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--signal) 0%, #ff6a3d 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+.askme__avatar-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--mint);
+  border: 2px solid var(--ink);
+  box-shadow: 0 0 0 0 rgba(0, 195, 137, 0.5);
+  animation: ping 2s infinite;
+}
+
+.askme__header-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.askme__header-sub {
+  margin: 2px 0 0;
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+/* ── Messages Area ─────────────────────────────────────────────────── */
+.askme__messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.askme__messages::-webkit-scrollbar {
+  width: 5px;
+}
+
+.askme__messages::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 4px;
+}
+
+/* ── Bubbles ──────────────────────────────────────────────────────────── */
+.askme__bubble {
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-wrap: break-word;
+  animation: bubble-in 0.3s var(--ease);
+}
+
+@keyframes bubble-in {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.askme__bubble--ai {
+  align-self: flex-start;
+  background: var(--line-2);
+  color: var(--ink);
+  border-bottom-left-radius: 4px;
+}
+
+.askme__bubble--user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, var(--ink) 0%, #1a1a2e 100%);
+  color: var(--paper);
+  border-bottom-right-radius: 4px;
+}
+
+.askme__bubble strong {
+  font-weight: 650;
+}
+
+.askme__bubble em {
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.askme__link {
+  color: var(--cobalt);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.2s;
+}
+
+.askme__link:hover {
+  color: var(--signal);
+}
+
+.askme__bubble--user .askme__link {
+  color: #80b3ff;
+}
+
+/* ── Typing Indicator ─────────────────────────────────────────────────── */
+.askme__typing {
+  display: flex;
+  gap: 5px;
+  padding: 12px 18px;
+}
+
+.askme__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-3);
+  animation: typing-bounce 1.4s ease-in-out infinite;
+}
+
+.askme__dot:nth-child(2) { animation-delay: 0.15s; }
+.askme__dot:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+
+/* ── Suggestion Chips ─────────────────────────────────────────────────── */
+.askme__suggestions {
+  padding: 4px 12px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.askme__chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 10px;
+  color: var(--ink-2);
+  transition: all 0.25s var(--ease);
+  white-space: nowrap;
+}
+
+.askme__chip:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+/* ── Input Area ───────────────────────────────────────────────────────── */
+.askme__input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.6);
+  flex-shrink: 0;
+}
+
+.askme__input {
+  flex: 1;
+  height: 36px;
+  padding: 0 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--f-body);
+  font-size: 13px;
+  background: var(--paper);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.askme__input:focus {
+  border-color: var(--signal);
+  box-shadow: 0 0 0 3px rgba(255, 61, 0, 0.1);
+}
+
+.askme__input::placeholder {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.askme__send {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.25s var(--ease);
+}
+
+.askme__send:hover:not(:disabled) {
+  background: var(--signal);
+  transform: scale(1.05);
+}
+
+.askme__send:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ── Mobile Responsive ────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .askme__suggestions {
+    gap: 4px;
+  }
+
+  .askme__chip {
+    font-size: 9px;
+    padding: 4px 8px;
+  }
+}

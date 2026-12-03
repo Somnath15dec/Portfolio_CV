@@ -1,0 +1,58 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 18px;
+  padding: var(--gutter);
+  background: var(--paper);
+}
+
+.intro__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-2) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.intro__row {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-2);
+}
+
+.intro__num {
+  position: relative;
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-variation-settings: 'wdth' 60;
+  font-size: clamp(120px, 26vw, 380px);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.intro__pct {
+  font-size: 0.3em;
+  color: var(--signal);
+  vertical-align: top;
+}
+
+.intro__bar {
+  position: relative;
+  height: 3px;
+  background: var(--line);
+}
+
+.intro__bar span {
+  position: absolute;
+  inset: 0;
+  background: var(--signal);
+  transform-origin: left;
+}

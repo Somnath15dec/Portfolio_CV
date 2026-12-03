@@ -1,0 +1,195 @@
+.skills {
+  overflow: hidden;
+}
+
+.fi {
+  position: relative;
+}
+
+.fi__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 40px;
+}
+
+.fi__tab {
+  position: relative;
+  padding: 10px 16px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.fi__tab:hover {
+  border-color: var(--ink);
+}
+
+.fi__tab.is-on {
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.fi__pill {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--ink);
+}
+
+.fi__tab-txt {
+  position: relative;
+}
+
+.fi__chart {
+  position: relative;
+  padding-top: 28px;
+  --label-w: clamp(150px, 22vw, 280px);
+  --val-w: 56px;
+}
+
+.fi__axis {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--label-w) + 20px);
+  right: calc(var(--val-w) + 20px);
+  font-size: 9px;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+.fi__axis span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+  border-left: 1px dashed transparent;
+}
+
+.fi__axis span::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px dashed var(--line);
+}
+
+.fi__rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+.fi__row {
+  display: grid;
+  grid-template-columns: var(--label-w) 1fr var(--val-w);
+  gap: 20px;
+  align-items: center;
+  padding: 7px 0;
+}
+
+.fi__name {
+  text-align: right;
+  font-weight: 500;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fi__bar-wrap {
+  position: relative;
+  height: 22px;
+}
+
+.fi__bar {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  background: var(--ink);
+}
+
+.fi__row:hover .fi__bar {
+  filter: brightness(1.15);
+}
+
+.fi__row:hover .fi__name {
+  color: var(--signal);
+}
+
+.fi__bar--ml {
+  background: var(--signal);
+}
+
+.fi__bar--lang {
+  background: var(--ink);
+}
+
+.fi__bar--lib {
+  background: var(--cobalt);
+}
+
+.fi__bar--tools {
+  background: repeating-linear-gradient(-45deg, var(--ink) 0 2px, transparent 2px 6px);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.fi__bar--cs {
+  background: var(--mint);
+}
+
+.fi__val {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+.fi__legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 36px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+}
+
+.fi__legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fi__sw {
+  width: 18px;
+  height: 10px;
+  display: inline-block;
+}
+
+@media (max-width: 640px) {
+  .fi__chart {
+    --label-w: 118px;
+    --val-w: 34px;
+  }
+
+  .fi__row {
+    gap: 10px;
+  }
+
+  .fi__axis {
+    left: calc(var(--label-w) + 10px);
+    right: calc(var(--val-w) + 10px);
+  }
+
+  .fi__name {
+    font-size: 13px;
+  }
+
+  .fi__bar-wrap {
+    height: 16px;
+  }
+}

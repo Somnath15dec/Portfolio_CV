@@ -1,0 +1,144 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 64px;
+}
+
+.nav__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-variation-settings: 'wdth' 70;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.nav__logo svg {
+  color: var(--signal);
+}
+
+.nav__links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav__link {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.nav__num {
+  color: var(--signal);
+  font-size: 9px;
+}
+
+.nav__txt {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.4;
+}
+
+.nav__txt::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 100%;
+  color: var(--signal);
+}
+
+.nav__txt,
+.nav__txt::after {
+  transition: transform 0.4s var(--ease);
+}
+
+.nav__link:hover .nav__txt {
+  transform: translateY(-100%);
+}
+
+.nav__right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.nav__menu {
+  display: none;
+  padding: 8px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+}
+
+.nav__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--signal);
+  transform-origin: left;
+}
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 96px var(--gutter) 48px;
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--line-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-2) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.sheet__link {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  text-align: left;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 70;
+  font-size: clamp(40px, 11vw, 72px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.sheet__link .mono {
+  color: var(--signal);
+}
+
+@media (max-width: 900px) {
+  .nav__links,
+  .nav__clock {
+    display: none;
+  }
+
+  .nav__menu {
+    display: inline-block;
+  }
+}

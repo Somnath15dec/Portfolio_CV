@@ -1,0 +1,153 @@
+.jr__chart {
+  position: relative;
+  padding: 20px 0 0;
+  border-top: 1.5px solid var(--ink);
+}
+
+.jr__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  align-items: center;
+  margin-bottom: 18px;
+  color: var(--ink-2);
+  text-transform: none;
+}
+
+.jr__sw {
+  display: inline-block;
+  width: 22px;
+  height: 0;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-top: 2.4px solid var(--ink);
+}
+
+.jr__sw--val {
+  border-top: 1.5px dashed var(--cobalt);
+}
+
+.jr__epoch {
+  margin-left: auto;
+  padding: 4px 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.jr__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.jr__tick {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  fill: var(--ink-3);
+}
+
+.jr__num {
+  font-family: var(--f-mono);
+  font-size: 13px;
+  fill: var(--ink);
+}
+
+.jr__cards {
+  list-style: none;
+  margin: 64px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.jr__card {
+  position: relative;
+  padding: 22px 22px 26px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  transition: background 0.35s;
+}
+
+.jr__card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 0;
+  background: var(--ink);
+  transition: height 0.45s var(--ease);
+}
+
+.jr__card:hover::after {
+  height: 100%;
+}
+
+.jr__card--build::after {
+  background: var(--signal);
+}
+
+.jr__card--cert::after {
+  background: var(--cobalt);
+}
+
+.jr__card-top {
+  display: flex;
+  gap: 12px;
+  color: var(--ink-3);
+  margin-bottom: 16px;
+}
+
+.jr__card-n {
+  color: var(--ink);
+}
+
+.jr__card-when {
+  margin-left: auto;
+  color: var(--ink-2);
+}
+
+.jr__card h3 {
+  margin: 0 0 6px;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-variation-settings: 'wdth' 85;
+  font-size: 23px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.jr__card--build h3 {
+  color: var(--signal);
+}
+
+.jr__card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 900px) {
+  .jr__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .jr__cards {
+    grid-template-columns: 1fr;
+  }
+
+  .jr__num {
+    font-size: 22px;
+  }
+
+  .jr__tick {
+    font-size: 18px;
+  }
+}

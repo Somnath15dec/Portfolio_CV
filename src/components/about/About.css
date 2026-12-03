@@ -1,0 +1,213 @@
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 7vw, 120px);
+  align-items: start;
+}
+
+/* ---------- portrait ---------- */
+.portrait {
+  position: relative;
+  margin: 0;
+  max-width: 420px;
+}
+
+.portrait__frame {
+  position: relative;
+  aspect-ratio: 300 / 380;
+  border: 1.5px solid var(--ink);
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.portrait__frame img,
+.portrait__ph {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.6s var(--ease), transform 0.8s var(--ease);
+}
+
+.portrait:hover .portrait__frame img {
+  filter: grayscale(0);
+  transform: scale(1.03);
+}
+
+.portrait__scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 30%;
+  top: -30%;
+  background: linear-gradient(180deg, transparent, rgba(255, 61, 0, 0.14), transparent);
+  border-bottom: 1px solid rgba(255, 61, 0, 0.6);
+  animation: scan 4s var(--ease) infinite;
+  pointer-events: none;
+}
+
+@keyframes scan {
+  0% {
+    top: -30%;
+  }
+  60%,
+  100% {
+    top: 110%;
+  }
+}
+
+.portrait__cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  color: var(--ink-3);
+  font-size: 9.5px;
+  text-transform: none;
+}
+
+/* YOLO-style detection box hovering over the photo */
+.portrait__box {
+  position: absolute;
+  top: 12%;
+  left: 18%;
+  width: 62%;
+  height: 50%;
+  border: 2px solid var(--signal);
+  pointer-events: none;
+  animation: box-jitter 3.2s steps(1) infinite;
+}
+
+.portrait__box .mono {
+  position: absolute;
+  top: -22px;
+  left: -2px;
+  padding: 3px 6px;
+  background: var(--signal);
+  color: #fff;
+  font-size: 9px;
+  text-transform: none;
+}
+
+@keyframes box-jitter {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(3px, -2px) scale(1.02);
+  }
+  66% {
+    transform: translate(-2px, 2px) scale(0.99);
+  }
+}
+
+/* ---------- copy ---------- */
+.about__copy p {
+  margin: 0 0 20px;
+  color: var(--ink-2);
+  max-width: 58ch;
+}
+
+.about__copy .about__lead {
+  font-size: clamp(22px, 2.4vw, 32px);
+  line-height: 1.25;
+  color: var(--ink);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-bottom: 28px;
+}
+
+.about__facts {
+  display: grid;
+  gap: 0;
+  margin: 40px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.about__facts div {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.about__facts dt {
+  color: var(--signal);
+}
+
+.about__facts dd {
+  margin: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+/* ---------- stats ---------- */
+.about__stats {
+  list-style: none;
+  margin: clamp(64px, 9vw, 120px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1.5px solid var(--ink);
+}
+
+.about__stats li {
+  display: grid;
+  gap: 10px;
+  padding: 28px 20px 8px 0;
+  border-right: 1px solid var(--line);
+}
+
+.about__stats li + li {
+  padding-left: 20px;
+}
+
+.about__stats li:last-child {
+  border-right: 0;
+}
+
+.about__num {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 64;
+  font-size: clamp(48px, 6.4vw, 96px);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.about__stats li:nth-child(2) .about__num {
+  color: var(--signal);
+}
+
+.about__label {
+  color: var(--ink-2);
+}
+
+@media (max-width: 860px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portrait {
+    max-width: 320px;
+  }
+
+  .about__stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about__stats li:nth-child(2) {
+    border-right: 0;
+  }
+
+  .about__stats li:nth-child(3) {
+    padding-left: 0;
+  }
+
+  .about__stats li:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}

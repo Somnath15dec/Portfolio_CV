@@ -1,0 +1,76 @@
+.marq {
+  position: relative;
+  padding: 60px 0;
+  overflow: hidden;
+}
+
+.marq__band {
+  width: 112%;
+  margin-left: -6%;
+  overflow: hidden;
+  border-block: 1.5px solid var(--ink);
+}
+
+.marq__band--ink {
+  background: var(--ink);
+  color: var(--paper);
+  rotate: -2.2deg;
+  position: relative;
+  z-index: 2;
+}
+
+.marq__band--line {
+  background: var(--paper);
+  rotate: 1.6deg;
+  margin-top: 8px;
+}
+
+.marq__track {
+  display: flex;
+  width: max-content;
+  animation: marq 38s linear infinite;
+}
+
+.marq__track--rev {
+  animation-direction: reverse;
+  animation-duration: 46s;
+}
+
+@keyframes marq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marq__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding: 14px 14px;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 110;
+  font-size: clamp(24px, 3.6vw, 44px);
+  text-transform: uppercase;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+
+.marq__band--line .marq__item {
+  font-weight: 300;
+  font-variation-settings: 'wdth' 64;
+}
+
+.marq__wave {
+  width: 44px;
+  height: 22px;
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.marq__star {
+  color: var(--signal);
+  font-size: 0.7em;
+}

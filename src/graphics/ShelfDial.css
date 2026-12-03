@@ -1,0 +1,344 @@
+.shelf {
+  --disc: var(--cobalt);
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.shelf__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 9.5px;
+}
+
+.shelf__head span:last-child {
+  color: var(--ink-3);
+}
+
+.shelf__led {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--mint);
+  animation: blink 1.2s steps(1) infinite;
+}
+
+/* ---------- record player ---------- */
+.shelf__player {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  padding: 22px 18px 18px;
+  background:
+    radial-gradient(circle at 18% 50%, color-mix(in srgb, var(--disc) 14%, transparent), transparent 55%),
+    var(--paper);
+  transition: background 0.4s;
+}
+
+.shelf__deck {
+  position: relative;
+  width: 170px;
+  height: 170px;
+}
+
+.shelf__vinyl {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.25));
+  animation:
+    shelf-drop 0.6s var(--ease),
+    shelf-spin 3.2s linear infinite;
+}
+
+.shelf__vinyl circle {
+  transition: fill 0.4s;
+}
+
+@keyframes shelf-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shelf-drop {
+  from { opacity: 0; transform: scale(0.85) rotate(-40deg); }
+}
+
+.shelf__label-t {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 13px;
+  fill: #fff;
+  letter-spacing: 0.08em;
+}
+
+.shelf__label-s {
+  font-family: var(--f-mono);
+  font-size: 7px;
+  fill: #fff;
+  opacity: 0.85;
+}
+
+.shelf__arm {
+  position: absolute;
+  top: -10px;
+  right: -26px;
+  width: 54px;
+  transform-origin: 77% 11%;
+  animation: shelf-arm 4s ease-in-out infinite;
+}
+
+@keyframes shelf-arm {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(3deg); }
+}
+
+/* notes drift up and away from the record */
+.shelf__notes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.shelf__notes i {
+  position: absolute;
+  left: calc(30% + var(--i) * 12%);
+  bottom: 40%;
+  font-style: normal;
+  font-size: calc(14px + var(--i) * 2px);
+  color: var(--disc);
+  opacity: 0;
+  animation: shelf-note 3.6s ease-out infinite;
+  animation-delay: calc(var(--i) * 0.72s);
+}
+
+@keyframes shelf-note {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.6); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(20px - var(--i) * 8px), -120px) rotate(calc(var(--i) * 12deg - 20deg)) scale(1.1); }
+}
+
+.shelf__side {
+  min-width: 0;
+}
+
+.shelf__pre {
+  margin: 0 0 4px;
+  font-size: 9.5px;
+  color: var(--signal);
+}
+
+.shelf__text {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.2;
+  animation: shelf-fade 0.5s var(--ease);
+}
+
+@keyframes shelf-fade {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+/* equalizer */
+.shelf__eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 40px;
+  margin: 16px 0 14px;
+}
+
+.shelf__eq i {
+  flex: 1;
+  height: 100%;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(to top, var(--disc), color-mix(in srgb, var(--disc) 35%, #fff));
+  transform-origin: bottom;
+  animation: shelf-bar 1s ease-in-out infinite alternate;
+  transition: background 0.4s;
+}
+
+@keyframes shelf-bar {
+  from { transform: scaleY(0.15); }
+  to { transform: scaleY(1); }
+}
+
+.shelf__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.shelf__chip {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-size: 9px;
+  color: var(--ink-2);
+  text-transform: none;
+  transition: all 0.2s;
+}
+
+.shelf__chip.is-on,
+.shelf__chip:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- queue ---------- */
+.shelf__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.shelf__row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto 46px;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 16px;
+  font-size: 14px;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 0.35s, transform 0.35s var(--ease);
+}
+
+.shelf__row.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.shelf__row + .shelf__row {
+  border-top: 1px dashed var(--line);
+}
+
+.shelf__play {
+  font-size: 9px;
+  color: var(--cobalt);
+}
+
+.shelf__row.is-new .shelf__play {
+  color: var(--signal);
+}
+
+.shelf__tag {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shelf__sid {
+  font-size: 9px;
+  color: var(--ink-3);
+  text-transform: none;
+}
+
+.shelf__badge {
+  justify-self: end;
+  padding: 2px 6px;
+  font-size: 8px;
+  border: 1px solid var(--cobalt);
+  border-radius: 99px;
+  color: var(--cobalt);
+}
+
+.shelf__row.is-new .shelf__badge {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: #fff;
+}
+
+/* ---------- dial ---------- */
+.shelf__foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  padding: 14px 16px;
+}
+
+.shelf__dial-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: var(--ink-2);
+  margin-bottom: 6px;
+}
+
+.shelf__range {
+  width: 100%;
+  accent-color: var(--disc);
+}
+
+.shelf__stats {
+  display: flex;
+  gap: 16px;
+}
+
+.shelf__stats div {
+  display: grid;
+  gap: 2px;
+}
+
+.shelf__stats span {
+  font-size: 8.5px;
+  color: var(--ink-3);
+}
+
+.shelf__stats b {
+  font-family: var(--f-display);
+  font-size: 22px;
+  font-variation-settings: 'wdth' 70;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+@media (max-width: 560px) {
+  .shelf__player {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .shelf__chips {
+    justify-content: center;
+  }
+
+  .shelf__sid {
+    display: none;
+  }
+
+  .shelf__row {
+    grid-template-columns: 18px minmax(0, 1fr) 46px;
+  }
+
+  .shelf__foot {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shelf__vinyl,
+  .shelf__arm,
+  .shelf__notes i,
+  .shelf__eq i {
+    animation: none;
+  }
+
+  .shelf__eq i {
+    transform: scaleY(0.5);
+  }
+}
