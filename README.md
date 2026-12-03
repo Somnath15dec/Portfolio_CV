@@ -1,7 +1,5 @@
 # Somnath Kumar · Portfolio
 
-![Somnath Kumar](public/images/portrait.jpg)
-
 React + Vite portfolio for an AI/ML student. Pure white canvas, one ink colour, two signal accents, and live graphics that come straight from the projects.
 
 ```bash
