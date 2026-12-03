@@ -10,8 +10,8 @@ export const profile = {
   tagline:
     'I build machines that listen, see and explain: acoustic classifiers that catch drones for ₹7,300 a unit, and generative pipelines that turn a sentence into an animated lesson.',
   // Drop a real photo at /public/images/portrait.jpg and it will be used automatically.
-  portrait: '/images/portrait.jpg',
-  resume: '/Somnath_Kumar_CV.pdf',
+  portrait: `${import.meta.env.BASE_URL}images/portrait.jpg`,
+  resume: `${import.meta.env.BASE_URL}Somnath_Kumar_CV.pdf`,
   email: 'somnathkrhzb@gmail.com',
   phone: '+91 74829 72758',
   links: {
